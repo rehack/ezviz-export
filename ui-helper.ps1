@@ -32,6 +32,7 @@ public static class EzWinLite {
     [DllImport("user32.dll")] public static extern bool AttachThreadInput(uint attach, uint attachTo, bool value);
     [DllImport("user32.dll")] public static extern bool BringWindowToTop(IntPtr hWnd);
     [DllImport("user32.dll")] public static extern bool SetWindowPos(IntPtr hWnd, IntPtr after, int x, int y, int cx, int cy, uint flags);
+    [DllImport("user32.dll")] public static extern bool RedrawWindow(IntPtr hWnd, IntPtr lprcUpdate, IntPtr hrgnUpdate, uint flags);
     [DllImport("user32.dll")] public static extern bool SetCursorPos(int x, int y);
     [DllImport("user32.dll")] public static extern void mouse_event(uint flags, uint dx, uint dy, uint data, UIntPtr extra);
     [DllImport("user32.dll")] public static extern void keybd_event(byte vk, byte scan, uint flags, UIntPtr extra);
@@ -512,9 +513,11 @@ function Read-PlaybackDate([object]$MainWindow) {
                 Start-Sleep -Milliseconds 280
             }
         }
+        [void][EzWinLite]::RedrawWindow($MainWindow.Handle, [IntPtr]::Zero, [IntPtr]::Zero, 0x185)
+        Start-Sleep -Milliseconds 200
         $path = Join-Path $env:TEMP ("ezviz-pill-" + [guid]::NewGuid().ToString("N") + ".png")
         try {
-            Save-ScreenRegion ($MainWindow.Left + 640) ($MainWindow.Top + 714) 175 40 $path
+            Save-ScreenRegion ($MainWindow.Left + [int]($MainWindow.Width * 0.515)) ($MainWindow.Top + 714) ([int]($MainWindow.Width * 0.15)) 40 $path
             $text = Read-ImageText $path
         }
         finally {
