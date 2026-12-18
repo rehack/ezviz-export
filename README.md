@@ -102,7 +102,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File E:\codes\ezviz-export\me
 - 输出目录：`E:\codes\ezviz-export\output\<Tag>\`
   - 整段：`20261209_0900-1800.mp4`
   - `-Hourly`：`20261209_0900-1000.mp4` … 每小时一个
-- 只用 `ffmpeg concat -c copy`（不重编码，很快），合并后再 ffprobe 比对总时长（±3s）
+- 只用 `ffmpeg concat -c copy`（不重编码，很快），合并后用 ffprobe 与「各段 ffprobe 时长之和」比对（±3s）
 
 ---
 

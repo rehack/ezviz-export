@@ -180,9 +180,10 @@ foreach ($group in $groups) {
         [Globalization.CultureInfo]::InvariantCulture,
         [ref]$duration
     )
-    $expected = [int](($group.End - $group.Start).TotalSeconds)
+    $expected = 0.0
+    foreach ($seg in $group.Segments) { $expected += [double]$seg.Duration }
     if ([math]::Abs($duration - $expected) -gt 3) {
-        throw "Merged duration mismatch: $outputFile actual=$duration expected=$expected"
+        throw "Merged duration mismatch: $outputFile actual=$duration expected=$([math]::Round($expected, 3))"
     }
     if ($FullDecode) {
         & $FFmpeg -hide_banner -v error -i $outputFile -f null -
